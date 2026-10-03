@@ -13,7 +13,7 @@ namespace Sendgo\Php;
  * 수신 동의한 전체 채널 친구에게 동보 발송할 수 있습니다(targeting=F).
  *
  * @example
- * // 단건 발송 — 채널 친구 대상
+ * // 단건 발송 — 지정 수신자 대상
  * $sendgo->brandMessage->send([
  *     'targeting'          => 'M',
  *     'messageType'        => 'FL',
@@ -40,12 +40,12 @@ class BrandMessageService
     /**
      * 브랜드메시지 전송.
      *
-     * `targeting` 이 `M`/`N`/`I` 이면 `contacts` 가 필요하고 응답에 발송 건수가 담깁니다.
+     * `targeting` 이 `M`/`N`/`I`/`O` 이면 `contacts` 가 필요하고 응답에 발송 건수가 담깁니다.
      * `F` 이면 동보 발송이라 `contacts` 없이 접수 여부만 반환됩니다 — 이 경우
      * broadcast() 를 쓰는 편이 의도가 분명합니다.
      *
      * @param array{
-     *   targeting?: 'M'|'N'|'I'|'F',
+     *   targeting?: 'M'|'N'|'I'|'O'|'F',
      *   messageType: 'FT'|'FI'|'FW'|'FL'|'FM'|'FC'|'FA'|'FP',
      *   friendTemplateUuid: string,
      *   contacts?: list<array{contact:string, name?:string}>,

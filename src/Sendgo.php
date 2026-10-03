@@ -21,6 +21,7 @@ namespace Sendgo\Php;
  */
 class Sendgo
 {
+    public readonly EmailService $email;
     public readonly AlimtalkService     $alimtalk;
     /** @deprecated 친구톡은 2025-12-31 종료. $brandMessage 를 사용하세요. */
     public readonly FriendtalkService   $friendtalk;
@@ -73,6 +74,7 @@ class Sendgo
         $tokenManager = new TokenManager($url, $config['access_key'], $config['secret_key'], $version);
         $http         = new HttpClient($tokenManager, $version);
 
+        $this->email = new EmailService($tokenManager, $url, $version);
         $this->alimtalk     = new AlimtalkService($http, $url, $version, $kakaoKey, $smsKey);
         $this->friendtalk   = new FriendtalkService($http, $url, $version, $kakaoKey, $smsKey);
         $this->brandMessage = new BrandMessageService($http, $url, $version, $kakaoKey, $smsKey);
@@ -104,9 +106,10 @@ class Sendgo
      *
      * @throws \BadMethodCallException
      */
-    public function __call(string $name, array $arguments): TemplateFolderService|AlimtalkService|FriendtalkService|BrandMessageService|ShortUrlService|SmsService|KakaoSenderService|NoticeTemplateService|BrandTemplateService|SenderRegistrationService|MessageTemplateService|KakaoImageService|RejectedNumberService|WebhookService
+    public function __call(string $name, array $arguments): EmailService|TemplateFolderService|AlimtalkService|FriendtalkService|BrandMessageService|ShortUrlService|SmsService|KakaoSenderService|NoticeTemplateService|BrandTemplateService|SenderRegistrationService|MessageTemplateService|KakaoImageService|RejectedNumberService|WebhookService
     {
         return match ($name) {
+            'email' => $this->email,
             'alimtalk' => $this->alimtalk,
             'friendtalk' => $this->friendtalk,
             'brandMessage', 'brand_message' => $this->brandMessage,

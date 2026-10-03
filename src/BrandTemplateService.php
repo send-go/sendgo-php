@@ -24,7 +24,7 @@ namespace Sendgo\Php;
  *
  * // 동보 발송(targeting=F)에는 변수가 없는 템플릿만 쓸 수 있다.
  * if ($created['data']['template']['containsVariables']) {
- *     // 개별 발송(M/N/I)으로만 사용
+ *     // 개별 발송(M/N/I/O)으로만 사용
  * }
  */
 class BrandTemplateService
